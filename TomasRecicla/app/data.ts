@@ -24,6 +24,7 @@ export interface Descarte {
   latitude: number;
   longitude: number;
   dataColeta?: number;
+  observacao?: string; // Permitir que o descarte guarde as notas do mapa
 }
 
 export let usuarioLogado: Usuario | null = null;
@@ -52,7 +53,7 @@ export const geocodeEndereco = (endereco: string) => {
 };
 
 export let historicoDescartes: Descarte[] = [
-  { id: '1', tipo: 'plastico', peso: 5, data: '28/05', ap: 'Apto 402', coletado: false, latitude: -8.05428, longitude: -34.8813 }
+  { id: '1', tipo: 'plastico', peso: 5, data: '28/05', ap: 'Apto 402', coletado: false, latitude: -8.05428, longitude: -34.8813, observacao: 'Sacolas na lixeira central' }
 ];
 
 export const obterHistoricoDescartes = () => historicoDescartes;
@@ -74,8 +75,12 @@ export const recolherLixo = (id: string) => {
   notificarAba();
 };
 
-// ATUALIZADO: Agora aceita latitude e longitude enviadas pelo mapa interativo
-export const adicionarDescarte = (tipo: TipoResiduo, peso: number, ap: string, lat?: number, lng?: number) => {
+export const removerDescarte = (id: string) => {
+  historicoDescartes = historicoDescartes.filter(d => d.id !== id);
+  notificarAba();
+};
+
+export const adicionarDescarte = (tipo: TipoResiduo, peso: number, ap: string, lat?: number, lng?: number, observacao?: string) => {
   const latitude = lat ?? usuarioLogado?.latitude ?? -8.05428;
   const longitude = lng ?? usuarioLogado?.longitude ?? -34.8813;
 
@@ -87,7 +92,8 @@ export const adicionarDescarte = (tipo: TipoResiduo, peso: number, ap: string, l
     ap,
     coletado: false,
     latitude,
-    longitude
+    longitude,
+    observacao: observacao || ''
   };
   historicoDescartes.unshift(novo);
   notificarAba();

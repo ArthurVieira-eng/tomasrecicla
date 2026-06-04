@@ -11,7 +11,7 @@ export default function CadastroScreen() {
   const [detalhe, setDetalhe] = useState('');
 
   const handleCadastro = () => {
-    if (!nome || !email || !senha || !detalhe) {
+    if (!nome.trim() || !email.trim() || !senha.trim() || !detalhe.trim()) {
       Alert.alert('Erro', 'Por favor, preencha todos os campos.');
       return;
     }
@@ -25,12 +25,12 @@ export default function CadastroScreen() {
     });
 
     Alert.alert('Sucesso', 'Cadastro realizado com sucesso!', [
-      { text: 'OK', onPress: () => router.replace('/') }
+      { text: 'OK', onPress: () => router.replace('/login') } // Aponta explicitamente para a tela de login
     ]);
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
       <Text style={styles.title}>Criar Conta 📝</Text>
 
       <TextInput style={styles.input} placeholder="Nome Completo" value={nome} onChangeText={setNome} />
@@ -47,9 +47,12 @@ export default function CadastroScreen() {
         </TouchableOpacity>
       </View>
 
+      <Text style={styles.label}>
+        {tipo === 'morador' ? 'Endereço Residencial:' : 'Identificação do Veículo:'}
+      </Text>
       <TextInput 
-        style={styles.input} 
-        placeholder={tipo === 'morador' ? 'Seu endereço' : 'Ex: placa do seu caminhão'} 
+        style={[styles.input, tipo === 'morador' && styles.inputEndereco]} 
+        placeholder={tipo === 'morador' ? 'Ex: Rua das Flores, 123 - Bloco B' : 'Ex: Placa do caminhão / Caminhão de Plástico'} 
         value={detalhe} 
         onChangeText={setDetalhe} 
       />
@@ -58,7 +61,7 @@ export default function CadastroScreen() {
         <Text style={styles.buttonText}>Cadastrar</Text>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.link} onPress={() => router.push('/')}>
+      <TouchableOpacity style={styles.link} onPress={() => router.push('/login')}>
         <Text style={styles.linkText}>Já tem uma conta? Faça login</Text>
       </TouchableOpacity>
     </ScrollView>
@@ -68,8 +71,9 @@ export default function CadastroScreen() {
 const styles = StyleSheet.create({
   container: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#F8F9F9', padding: 30 },
   title: { fontSize: 26, fontWeight: 'bold', color: '#2C3E50', marginBottom: 25 },
-  label: { alignSelf: 'flex-start', fontSize: 14, color: '#7F8C8D', marginBottom: 8, fontWeight: '600' },
+  label: { alignSelf: 'flex-start', fontSize: 13, color: '#7F8C8D', marginBottom: 6, fontWeight: '700', textTransform: 'uppercase' },
   input: { width: '100%', backgroundColor: '#FFF', padding: 15, borderRadius: 10, marginBottom: 15, borderWidth: 1, borderColor: '#BDC3C7' },
+  inputEndereco: { borderColor: '#2ECC71', borderWidth: 1 },
   row: { flexDirection: 'row', gap: 10, marginBottom: 15, width: '100%' },
   radio: { flex: 1, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#BDC3C7', alignItems: 'center', backgroundColor: '#FFF' },
   radioActive: { backgroundColor: '#2ECC71', borderColor: '#2ECC71' },
